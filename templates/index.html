@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Art Stylize</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MOASURAB ASCII GENERATOR</h1>
+            <p>Turn your plain text into a stylized terminal blocks</p>
+        </header>
+
+        <main>
+            <form action="/ascii-art" method="POST" class="art-form">
+                <div class="form-group">
+                    <label for="text">Enter Your Text:</label>
+                    <textarea id="text" name="text" rows="5" placeholder="Input your text here..." required>{{.Input}}</textarea>
+                </div>
+
+                <div class="form-options">
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="banner" value="standard" {{if eq .Banner "standard"}}checked{{end}}>
+                            <span>Standard</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="banner" value="shadow" {{if eq .Banner "shadow"}}checked{{end}}>
+                            <span>Shadow</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="banner" value="thinkertoy" {{if eq .Banner "thinkertoy"}}checked{{end}}>
+                            <span>Thinkertoy</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Generate Art</button>
+                </div>
+            </form>
+
+            {{if .Result}}
+            <div class="output-container">
+                <h2>Output Terminal</h2>
+                <pre class="ascii-output"><code>{{.Result}}</code></pre>
+            </div>
+            {{end}}
+        </main>
+    </div>
+</body>
+</html>
